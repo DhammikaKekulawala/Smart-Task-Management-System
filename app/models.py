@@ -7,7 +7,7 @@ class User(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
-    password_hash = db.Column(db.String(128), nullable=False)
+    password_hash = db.Column(db.String(512), nullable=False)
     full_name = db.Column(db.String(120))
     is_active = db.Column(db.Boolean, default=True)
     role = db.Column(db.String(20), default='member')
@@ -101,35 +101,34 @@ class Comment(db.Model):
             "created_at": self.created_at.isoformat() if self.created_at else None
         }
 
-class Task(db.Model):
-    __tablename__ = 'tasks'
+# class Task(db.Model):
+#     __tablename__ = 'tasks'
 
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(200), nullable=False)
-    description = db.Column(db.Text)
-    status = db.Column(db.String(50), default='pending')
-    priority = db.Column(db.String(20), default='Medium')  # ✅ new
-    due_date = db.Column(db.Date)
-    project_id = db.Column(db.Integer, db.ForeignKey('projects.id'), nullable=False)
-    assigned_to = db.Column(db.Integer, db.ForeignKey('users.id'))
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+#     id = db.Column(db.Integer, primary_key=True)
+#     title = db.Column(db.String(200), nullable=False)
+#     description = db.Column(db.Text)
+#     status = db.Column(db.String(50), default='pending')
+#     priority = db.Column(db.String(20), default='Medium')
+#     due_date = db.Column(db.Date)
+#     project_id = db.Column(db.Integer, db.ForeignKey('projects.id'), nullable=False)
+#     assigned_to = db.Column(db.Integer, db.ForeignKey('users.id'))
+#     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+#     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    project = db.relationship('Project', backref=db.backref('tasks', lazy=True))
-    assignee = db.relationship('User', backref=db.backref('assigned_tasks', lazy=True))
+#     project = db.relationship('Project', backref=db.backref('tasks', lazy=True))
+#     assignee = db.relationship('User', backref=db.backref('assigned_tasks', lazy=True))
 
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "title": self.title,
-            "description": self.description,
-            "status": self.status,
-            "priority": self.priority,  # ✅ new
-            "due_date": self.due_date.isoformat() if self.due_date else None,
-            "project_id": self.project_id,
-            "assigned_to": self.assigned_to,
-            "created_at": self.created_at.isoformat() if self.created_at else None,
-            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
-            "comment_count": len(self.comments),  # ✅ show number of comments
-        }
-
+#     def to_dict(self):
+#         return {
+#             "id": self.id,
+#             "title": self.title,
+#             "description": self.description,
+#             "status": self.status,
+#             "priority": self.priority,
+#             "due_date": self.due_date.isoformat() if self.due_date else None,
+#             "project_id": self.project_id,
+#             "assigned_to": self.assigned_to,
+#             "created_at": self.created_at.isoformat() if self.created_at else None,
+#             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+#             "comment_count": len(self.comments),
+#         }
