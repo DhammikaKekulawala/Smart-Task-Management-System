@@ -63,6 +63,8 @@ class Task(db.Model):
     assigned_to = db.Column(db.Integer, db.ForeignKey('users.id'))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    priority = db.Column(db.String(20), default="medium")  # e.g. 'low', 'medium', 'high'
+
 
     project = db.relationship('Project', backref=db.backref('tasks', lazy=True))
     assignee = db.relationship('User', backref=db.backref('assigned_tasks', lazy=True))
@@ -76,6 +78,7 @@ class Task(db.Model):
             "due_date": self.due_date.isoformat() if self.due_date else None,
             "project_id": self.project_id,
             "assigned_to": self.assigned_to,
+            "priority": self.priority,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
