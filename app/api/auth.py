@@ -28,8 +28,8 @@ def register():
     db.session.add(user)
     db.session.commit()
 
-    access = create_access_token(identity=user.id)
-    refresh = create_refresh_token(identity=user.id)
+    access = create_access_token(identity=str(user.id))
+    refresh = create_refresh_token(identity=str(user.id))
 
     return jsonify({
         "access_token": access,
@@ -51,8 +51,8 @@ def login():
     if not user or not user.check_password(password):
         return jsonify({"msg": "invalid credentials"}), 401
 
-    access = create_access_token(identity=user.id)
-    refresh = create_refresh_token(identity=user.id)
+    access = create_access_token(identity=str(user.id))
+    refresh = create_refresh_token(identity=str(user.id))
 
     return jsonify({
         "access_token": access,
