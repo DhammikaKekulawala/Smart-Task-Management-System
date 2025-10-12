@@ -36,6 +36,26 @@ def add_comment(task_id):
     return jsonify(comment.to_dict()), 201
 
 
+# @bp.route("/<int:comment_id>", methods=["PUT"])
+# @jwt_required()
+# def update_comment(comment_id):
+#     """Edit a comment (only by the comment owner)."""
+#     user_id = get_jwt_identity()
+#     comment = Comment.query.get(comment_id)
+
+#     if not comment:
+#         return jsonify({"error": "Comment not found"}), 404
+#     if comment.user_id != user_id:
+#         return jsonify({"error": "Not authorized"}), 403
+
+#     data = request.get_json() or {}
+#     new_content = data.get("content", "").strip()
+#     if not new_content:
+#         return jsonify({"error": "Content cannot be empty"}), 400
+
+#     comment.content = new_content
+#     db.session.commit()
+#     return jsonify(comment.to_dict()), 200
 @bp.route("/<int:comment_id>", methods=["PUT"])
 @jwt_required()
 def update_comment(comment_id):
@@ -56,6 +76,7 @@ def update_comment(comment_id):
     comment.content = new_content
     db.session.commit()
     return jsonify(comment.to_dict()), 200
+
 
 
 @bp.route("/<int:comment_id>", methods=["DELETE"])
