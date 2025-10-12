@@ -22,6 +22,7 @@ def create_app():
     from .api.tasks import bp as tasks_bp
     from .api.comments import bp as comments_bp
     from .api.dashboard import bp as dashboard_bp
+    from .api.notifications import bp as notifications_bp
 
 
     app.register_blueprint(health_bp)
@@ -31,5 +32,6 @@ def create_app():
     app.register_blueprint(tasks_bp)
     app.register_blueprint(comments_bp)
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(notifications_bp)
 
     return app
