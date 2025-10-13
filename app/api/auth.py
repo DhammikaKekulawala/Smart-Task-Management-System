@@ -64,6 +64,6 @@ def login():
 @bp.route('/refresh', methods=['POST'])
 @jwt_required(refresh=True)
 def refresh():
-    identity = get_jwt_identity()
-    access = create_access_token(identity=identity)
+    current_user_id = get_jwt_identity()
+    access = create_access_token(identity=current_user_id)
     return jsonify({"access_token": access}), 200
