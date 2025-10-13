@@ -23,7 +23,8 @@ def register():
     if User.query.filter_by(email=email).first():
         return jsonify({"msg": "email already registered"}), 400
 
-    user = User(email=email, full_name=full_name)
+    role = data.get("role", "member")
+    user = User(email=email, full_name=full_name, role=role)
     user.set_password(password)
     db.session.add(user)
     db.session.commit()
