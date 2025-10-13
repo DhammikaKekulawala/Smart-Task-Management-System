@@ -16,6 +16,7 @@ def register():
     email = data.get('email')
     password = data.get('password')
     full_name = data.get('full_name', '')
+    role = data.get("role", "member")
 
     if not email or not password:
         return jsonify({"msg": "email and password are required"}), 400
@@ -23,7 +24,7 @@ def register():
     if User.query.filter_by(email=email).first():
         return jsonify({"msg": "email already registered"}), 400
 
-    role = data.get("role", "member")
+    
     user = User(email=email, full_name=full_name, role=role)
     user.set_password(password)
     db.session.add(user)

@@ -124,3 +124,24 @@ class Notification(db.Model):
             "is_read": self.is_read,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+
+
+class FileAttachment(db.Model):
+    __tablename__ = "file_attachments"
+
+    id = db.Column(db.Integer, primary_key=True)
+    filename = db.Column(db.String(255), nullable=False)
+    file_url = db.Column(db.String(512), nullable=False)
+    task_id = db.Column(db.Integer, db.ForeignKey("tasks.id"), nullable=False)
+    uploaded_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    task = db.relationship("Task", backref=db.backref("attachments", lazy=True))
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "filename": self.filename,
+            "file_url": self.file_url,
+            "task_id": self.task_id,
+            "uploaded_at": self.uploaded_at.isoformat() if self.uploaded_at else None,
+        }
